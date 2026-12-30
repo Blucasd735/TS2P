@@ -101,7 +101,8 @@ if [ -z "$GAMEDIR" ] || ! cd -- "$GAMEDIR"; then
     exit 1
 fi
 
-LOG="$GAMEDIR/sims2_log.txt"
+export SIMS2_GAMEDIR="$GAMEDIR"
+LOG="$GAMEDIR/log.txt"
 : > "$LOG"
 {
     echo "[launcher] starting sims2 (pwd=$(pwd) script_dir=$SCRIPT_DIR cfw=${CFW_NAME:-unknown} controlfolder=${controlfolder:-none})"
@@ -203,7 +204,7 @@ if ! game_ready; then
         EX_RET=$?
     fi
     if [ "$EX_RET" -ne 0 ] || ! game_ready; then
-        echo "[launcher] ERRO: NXExtract falhou (exit=$EX_RET). Verifique gamedata/ e sims2_log.txt." >> "$LOG"
+        echo "[launcher] ERRO: NXExtract falhou (exit=$EX_RET). Verifique gamedata/ e log.txt." >> "$LOG"
         sync
         sleep 3
         exit 1
